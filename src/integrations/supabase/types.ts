@@ -947,6 +947,7 @@ export type Database = {
         Row: {
           id: string
           is_available: boolean
+          is_location_sharing: boolean
           landmark_passed: string | null
           latitude: number
           longitude: number
@@ -956,6 +957,7 @@ export type Database = {
         Insert: {
           id?: string
           is_available?: boolean
+          is_location_sharing?: boolean
           landmark_passed?: string | null
           latitude?: number
           longitude?: number
@@ -965,6 +967,7 @@ export type Database = {
         Update: {
           id?: string
           is_available?: boolean
+          is_location_sharing?: boolean
           landmark_passed?: string | null
           latitude?: number
           longitude?: number
