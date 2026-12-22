@@ -9,6 +9,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/contexts/AuthContext";
 import { useSoundNotification } from "@/hooks/useSoundNotification";
+import { getOrCreateConversation } from "@/lib/messaging";
 import { toast } from "sonner";
 
 interface ChatRoom {
@@ -255,18 +256,14 @@ const ChatSystemV2 = () => {
       }
     }
 
-    const { data: room } = await supabase.from("chat_rooms").insert({ type: "direct" as any }).select().single();
-    if (room) {
-      await supabase.from("chat_participants").insert([
-        { room_id: room.id, user_id: user.id },
-        { room_id: room.id, user_id: otherUserId },
-      ]);
-      const { data: profile } = await supabase.from("profiles").select("id, full_name, email, avatar_url").eq("id", otherUserId).single();
-      const newRoom: ChatRoom = { ...room, otherUser: profile || undefined };
-      setRooms(prev => [newRoom, ...prev]);
-      setActiveRoom(newRoom);
-      setShowNewChat(false);
-    }
+    const roomId = await getOrCreateConversation(user.id, otherUserId);
+    const { data: room } = await supabase.from("chat_rooms").select("*").eq("id", roomId).maybeSingle();
+    if (!room) return;
+    const { data: profile } = await supabase.from("profiles").select("id, full_name, email, avatar_url").eq("id", otherUserId).single();
+    const newRoom: ChatRoom = { ...room, otherUser: profile || undefined };
+    setRooms(prev => [newRoom, ...prev.filter(existing => existing.id !== room.id)]);
+    setActiveRoom(newRoom);
+    setShowNewChat(false);
   };
 
   const getPresenceStatus = (userId?: string) => {

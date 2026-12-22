@@ -50,7 +50,7 @@ const FarmerStockManager = () => {
 
   const uploadImage = async (file: File): Promise<string> => {
     const ext = file.name.split(".").pop();
-    const path = `farmers/${user!.id}/${Date.now()}.${ext}`;
+    const path = `${user!.id}/farmers/${Date.now()}.${ext}`;
     const { error } = await supabase.storage.from("food-images").upload(path, file);
     if (error) throw error;
     const { data } = supabase.storage.from("food-images").getPublicUrl(path);

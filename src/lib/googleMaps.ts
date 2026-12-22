@@ -1,3 +1,5 @@
+import { supabase } from "@/integrations/supabase/client";
+
 /**
  * Loads the referrer-restricted browser key injected by the linked Maps connection.
  * Routes requests are sent through the authenticated maps-route function instead.

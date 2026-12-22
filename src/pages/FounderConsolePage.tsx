@@ -387,7 +387,7 @@ const FounderConsolePage = () => {
                           if (!file || !user) return;
                           try {
                             const ext = file.name.split(".").pop();
-                            const path = `platform/logo_${Date.now()}.${ext}`;
+                            const path = `${user.id}/platform/logo_${Date.now()}.${ext}`;
                             const { error: upErr } = await supabase.storage.from("food-images").upload(path, file);
                             if (upErr) throw upErr;
                             const url = supabase.storage.from("food-images").getPublicUrl(path).data.publicUrl;

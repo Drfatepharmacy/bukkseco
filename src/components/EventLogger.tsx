@@ -5,7 +5,6 @@ import { supabase } from "@/integrations/supabase/client";
  */
 export const logEvent = async ({
   eventType,
-  actorId,
   targetType,
   targetId,
   metadata = {},
@@ -17,9 +16,12 @@ export const logEvent = async ({
   metadata?: Record<string, any>;
 }) => {
   try {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return;
+
     await supabase.from("event_logs").insert({
       event_type: eventType,
-      actor_id: actorId,
+      actor_id: user.id,
       target_type: targetType,
       target_id: targetId,
       metadata: metadata as any,

@@ -8,6 +8,27 @@
       "when": 1795872338178,
       "tag": "0000_rider_location_sharing",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797953959229,
+      "tag": "0001_scope_selected_authenticated_writes",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797954004395,
+      "tag": "0002_narrow_public_group_visibility",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797954047219,
+      "tag": "0003_limit_chat_attachment_reads",
+      "breakpoints": true
     }
   ]
 }
